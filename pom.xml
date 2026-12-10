@@ -49,6 +49,12 @@
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
         <version>0.8.13</version>
+        <configuration>
+          <excludes>
+            <!-- Adaptateur materiel (port serie reel) : non testable unitairement -->
+            <exclude>fr/efrei/cheque/SerialPortChannel.class</exclude>
+          </excludes>
+        </configuration>
         <executions>
           <execution>
             <goals><goal>prepare-agent</goal></goals>
@@ -77,6 +83,10 @@
           <targetClasses>
             <param>fr.efrei.cheque.*</param>
           </targetClasses>
+          <excludedClasses>
+            <!-- Adaptateur materiel (port serie reel) : non testable unitairement -->
+            <param>fr.efrei.cheque.SerialPortChannel</param>
+          </excludedClasses>
           <outputFormats>
             <param>HTML</param>
             <param>XML</param>
