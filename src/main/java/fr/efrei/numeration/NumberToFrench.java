@@ -11,6 +11,11 @@ public final class NumberToFrench {
             "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"
     };
 
+    /** Noms des dizaines, indexés par le chiffre des dizaines (formes suisse/belge). */
+    private static final String[] TENS = {
+            "", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante"
+    };
+
     private NumberToFrench() {
     }
 
@@ -18,6 +23,9 @@ public final class NumberToFrench {
         if (number <= 16) {
             return SMALL_NUMBERS[number];
         }
-        return "dix-" + SMALL_NUMBERS[number - 10];
+        if (number < 20) {
+            return "dix-" + SMALL_NUMBERS[number - 10];
+        }
+        return TENS[number / 10];
     }
 }
