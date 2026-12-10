@@ -16,6 +16,9 @@ public final class NumberToFrench {
             "", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante"
     };
 
+    private static final String SOIXANTE = "soixante";
+    private static final String QUATRE_VINGT = "quatre-vingt";
+
     private static final int MAX_VALUE = 999_999;
 
     private NumberToFrench() {
@@ -70,21 +73,23 @@ public final class NumberToFrench {
         int tens = number / 10;
         int units = number % 10;
         if (tens == 7 && !dialect.septante()) {
-            return TENS[6] + joiner(units) + belowHundred(10 + units, terminal, dialect);
+            return SOIXANTE + joiner(units) + belowHundred(10 + units, terminal, dialect);
         }
         if (tens == 8 && !dialect.huitante()) {
-            if (units == 0) {
-                return terminal ? "quatre-vingts" : "quatre-vingt";
-            }
-            return "quatre-vingt-" + SMALL_NUMBERS[units];
+            return quatreVingt(units, terminal);
         }
         if (tens == 9 && !dialect.nonante()) {
-            return "quatre-vingt-" + belowHundred(10 + units, terminal, dialect);
+            return QUATRE_VINGT + "-" + belowHundred(10 + units, terminal, dialect);
         }
-        if (units == 0) {
-            return TENS[tens];
+        return units == 0 ? TENS[tens] : TENS[tens] + joiner(units) + SMALL_NUMBERS[units];
+    }
+
+    /** 80 à 89 : seul "quatre-vingts" prend un "s", et jamais de "-et-" (quatre-vingt-un). */
+    private static String quatreVingt(int units, boolean terminal) {
+        if (units != 0) {
+            return QUATRE_VINGT + "-" + SMALL_NUMBERS[units];
         }
-        return TENS[tens] + joiner(units) + SMALL_NUMBERS[units];
+        return terminal ? QUATRE_VINGT + "s" : QUATRE_VINGT;
     }
 
     /** "-et-" devant "un" (vingt-et-un), "-" sinon (vingt-deux, dix-sept). */
