@@ -16,10 +16,15 @@ public final class NumberToFrench {
             "", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante"
     };
 
+    private static final int MAX_VALUE = 999_999;
+
     private NumberToFrench() {
     }
 
     public static String toWords(int number) {
+        if (number < 0 || number > MAX_VALUE) {
+            throw new IllegalArgumentException("Nombre hors de l'intervalle 0.." + MAX_VALUE + " : " + number);
+        }
         int thousands = number / 1000;
         int rest = number % 1000;
         if (thousands == 0) {
