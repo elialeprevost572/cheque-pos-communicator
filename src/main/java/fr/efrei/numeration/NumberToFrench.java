@@ -20,15 +20,23 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
+        return belowHundred(number);
+    }
+
+    private static String belowHundred(int number) {
         if (number <= 16) {
             return SMALL_NUMBERS[number];
         }
-        if (number % 10 == 0) {
-            return TENS[number / 10];
+        int tens = number / 10;
+        int units = number % 10;
+        if (units == 0) {
+            return TENS[tens];
         }
-        if (number % 10 == 1) {
-            return TENS[number / 10] + "-et-un";
-        }
-        return TENS[number / 10] + "-" + SMALL_NUMBERS[number % 10];
+        return TENS[tens] + joiner(units) + SMALL_NUMBERS[units];
+    }
+
+    /** "-et-" devant "un" (vingt-et-un), "-" sinon (vingt-deux, dix-sept). */
+    private static String joiner(int units) {
+        return units == 1 ? "-et-" : "-";
     }
 }
