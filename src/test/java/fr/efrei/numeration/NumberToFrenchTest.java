@@ -134,4 +134,23 @@ class NumberToFrenchTest {
     void thousands(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "10000, dix mille",
+            "11000, onze mille",
+            "21000, vingt-et-un mille",
+            "42000, quarante-deux mille",
+            "81000, huitante-et-un mille",
+            "99999, nonante-neuf mille neuf cent nonante-neuf",
+            "100000, cent mille",
+            "100001, cent mille un",
+            "200000, deux cent mille",
+            "300500, trois cent mille cinq cents",
+            "321000, trois cent vingt-et-un mille",
+            "999999, neuf cent nonante-neuf mille neuf cent nonante-neuf"
+    })
+    void tensAndHundredsOfThousands(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
