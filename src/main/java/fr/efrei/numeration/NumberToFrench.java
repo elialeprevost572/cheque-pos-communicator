@@ -72,6 +72,9 @@ public final class NumberToFrench {
         if (tens == 7 && !dialect.septante()) {
             return TENS[6] + joiner(units) + belowHundred(10 + units, dialect);
         }
+        if (tens == 9 && !dialect.nonante()) {
+            return "quatre-vingt-" + belowHundred(10 + units, dialect);
+        }
         if (units == 0) {
             return TENS[tens];
         }
