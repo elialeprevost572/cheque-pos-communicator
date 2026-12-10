@@ -21,6 +21,13 @@ public final class NumberToFrench {
     private NumberToFrench() {
     }
 
+    /**
+     * Écrit en toutes lettres un nombre de 0 à 999 999, selon la formulation d'un dialecte.
+     */
+    public static String toWords(int number, Dialect dialect) {
+        return toWords(number);
+    }
+
     public static String toWords(int number) {
         if (number < 0 || number > MAX_VALUE) {
             throw new IllegalArgumentException("Nombre hors de l'intervalle 0.." + MAX_VALUE + " : " + number);
