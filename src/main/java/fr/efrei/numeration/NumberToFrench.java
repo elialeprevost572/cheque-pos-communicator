@@ -23,13 +23,13 @@ public final class NumberToFrench {
         if (number >= 1000) {
             int thousands = number / 1000;
             int rest = number % 1000;
-            String thousandsWord = thousands == 1 ? "mille" : SMALL_NUMBERS[thousands] + " mille";
-            return rest == 0 ? thousandsWord : thousandsWord + " " + belowThousand(rest);
+            String thousandsWord = thousands == 1 ? "mille" : belowThousand(thousands, false) + " mille";
+            return rest == 0 ? thousandsWord : thousandsWord + " " + belowThousand(rest, true);
         }
-        return belowThousand(number);
+        return belowThousand(number, true);
     }
 
-    private static String belowThousand(int number) {
+    private static String belowThousand(int number, boolean terminal) {
         int hundreds = number / 100;
         int rest = number % 100;
         if (hundreds == 0) {
@@ -40,7 +40,7 @@ public final class NumberToFrench {
             return hundredsWord + " " + belowHundred(rest);
         }
         // "cent" ne prend un "s" que s'il est multiplié et qu'aucun nombre ne le suit
-        return hundreds == 1 ? hundredsWord : hundredsWord + "s";
+        return hundreds == 1 || !terminal ? hundredsWord : hundredsWord + "s";
     }
 
     private static String belowHundred(int number) {
