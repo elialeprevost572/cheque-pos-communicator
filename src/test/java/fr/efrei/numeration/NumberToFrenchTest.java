@@ -40,4 +40,19 @@ class NumberToFrenchTest {
     void seventeenToNineteen(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "20, vingt",
+            "30, trente",
+            "40, quarante",
+            "50, cinquante",
+            "60, soixante",
+            "70, septante",
+            "80, huitante",
+            "90, nonante"
+    })
+    void roundTens(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
