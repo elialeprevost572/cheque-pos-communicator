@@ -1,13 +1,10 @@
 package fr.efrei.cheque;
 
-import com.fazecast.jSerialComm.SerialPort;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -28,18 +25,18 @@ public class PosCommunicator {
     private static final String REQUEST = "GET_CHEQUE_DATA\n";
     private static final int MAX_FRAME_LENGTH = 128;
 
-    private final String portName;
-    private final int baudRate;
+    private final PosChannel channel;
+    private final Clock clock;
     private final int timeoutMs;
 
     /**
-     * @param portName  nom du port série (ex: "COM3" ou "/dev/ttyUSB0")
-     * @param baudRate  débit en bauds
+     * @param channel   canal de communication avec la caisse (injecté)
+     * @param clock     horloge utilisée pour le timeout et la validation de la date (injectée)
      * @param timeoutMs délai maximal d'attente de la réponse, en millisecondes
      */
-    public PosCommunicator(String portName, int baudRate, int timeoutMs) {
-        this.portName = portName;
-        this.baudRate = baudRate;
+    public PosCommunicator(PosChannel channel, Clock clock, int timeoutMs) {
+        this.channel = channel;
+        this.clock = clock;
         this.timeoutMs = timeoutMs;
     }
 
@@ -51,32 +48,26 @@ public class PosCommunicator {
      *                      ou de données invalides
      */
     public ChequeData fetch_cheque_data() throws PosException {
-        SerialPort port = SerialPort.getCommPort(portName);
-        port.setBaudRate(baudRate);
-        port.setComPortTimeouts(SerialPort.TIMEOUT_READ_BLOCKING, timeoutMs, timeoutMs);
-
-        if (!port.openPort()) {
-            throw new PosException("ERR_PORT", "Impossible d'ouvrir le port " + portName);
+        if (!channel.open()) {
+            throw new PosException("ERR_PORT", "Impossible d'ouvrir le canal de communication");
         }
         try {
-            OutputStream out = port.getOutputStream();
-            out.write(REQUEST.getBytes(StandardCharsets.US_ASCII));
-            out.flush();
+            channel.write(REQUEST.getBytes(StandardCharsets.US_ASCII));
 
-            String line = readLine(port.getInputStream());
+            String line = readLine();
             return parse(line);
         } catch (IOException e) {
             throw new PosException("ERR_IO", "Erreur d'entrée/sortie : " + e.getMessage(), e);
         } finally {
-            port.closePort();
+            channel.close();
         }
     }
 
-    private String readLine(InputStream in) throws IOException, PosException {
+    private String readLine() throws IOException, PosException {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        long deadline = System.currentTimeMillis() + timeoutMs;
-        while (System.currentTimeMillis() < deadline) {
-            int b = in.read();
+        long deadline = clock.millis() + timeoutMs;
+        while (clock.millis() < deadline) {
+            int b = channel.read();
             if (b == -1) {
                 continue;
             }
@@ -113,7 +104,7 @@ public class PosCommunicator {
         } catch (DateTimeParseException e) {
             throw new PosException("ERR_INVALID_DATE", "Date invalide : " + parts[1], e);
         }
-        if (date.isAfter(LocalDate.now())) {
+        if (date.isAfter(LocalDate.now(clock))) {
             throw new PosException("ERR_INVALID_DATE", "Date dans le futur : " + parts[1]);
         }
 
