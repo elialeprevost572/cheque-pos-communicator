@@ -26,6 +26,9 @@ public final class NumberToFrench {
         if (number < 20) {
             return TENS[1] + "-" + SMALL_NUMBERS[number - 10];
         }
-        return TENS[number / 10];
+        if (number % 10 == 0) {
+            return TENS[number / 10];
+        }
+        return TENS[number / 10] + "-" + SMALL_NUMBERS[number % 10];
     }
 }
