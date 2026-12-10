@@ -5,7 +5,8 @@ package fr.efrei.numeration;
  */
 public final class NumberToFrench {
 
-    private static final String[] UP_TO_SIXTEEN = {
+    /** Noms des nombres de 0 à 16, qui n'ont pas de règle de formation. */
+    private static final String[] SMALL_NUMBERS = {
             "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
             "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"
     };
@@ -14,6 +15,6 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
-        return UP_TO_SIXTEEN[number];
+        return SMALL_NUMBERS[number];
     }
 }
