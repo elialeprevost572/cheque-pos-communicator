@@ -5,10 +5,15 @@ package fr.efrei.numeration;
  */
 public final class NumberToFrench {
 
+    private static final String[] UP_TO_SIXTEEN = {
+            "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
+            "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"
+    };
+
     private NumberToFrench() {
     }
 
     public static String toWords(int number) {
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        return UP_TO_SIXTEEN[number];
     }
 }
