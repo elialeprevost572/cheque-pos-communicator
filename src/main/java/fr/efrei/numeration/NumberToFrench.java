@@ -21,8 +21,13 @@ public final class NumberToFrench {
 
     public static String toWords(int number) {
         if (number >= 100) {
+            int hundreds = number / 100;
             int rest = number % 100;
-            return rest == 0 ? "cent" : "cent " + belowHundred(rest);
+            String prefix = hundreds == 1 ? "cent" : SMALL_NUMBERS[hundreds] + " cent";
+            if (rest == 0) {
+                return hundreds == 1 ? prefix : prefix + "s";
+            }
+            return prefix + " " + belowHundred(rest);
         }
         return belowHundred(number);
     }
