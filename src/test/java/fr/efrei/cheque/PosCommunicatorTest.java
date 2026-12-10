@@ -348,6 +348,37 @@ class PosCommunicatorTest {
     }
 
     @Test
+    void timeoutIsReachedExactlyAtDeadlineWithoutReadingTheChannel() throws Exception {
+        long start = NOW.toEpochMilli();
+        // 1er appel : calcul de l'échéance ; 2e appel : l'heure vaut exactement l'échéance
+        long[] times = {start, start + TIMEOUT_MS};
+        int[] calls = {0};
+        Clock fixedStepClock = new Clock() {
+            @Override
+            public ZoneId getZone() {
+                return ZoneOffset.UTC;
+            }
+
+            @Override
+            public Clock withZone(ZoneId zone) {
+                return this;
+            }
+
+            @Override
+            public Instant instant() {
+                return Instant.ofEpochMilli(times[Math.min(calls[0]++, times.length - 1)]);
+            }
+        };
+        respondWith("OK;2026-11-16;145.50\n");
+        communicator = new PosCommunicator(channel, fixedStepClock, TIMEOUT_MS);
+
+        PosException e = fetchExpectingError();
+
+        assertEquals("ERR_TIMEOUT", e.getCode());
+        verify(channel, never()).read();
+    }
+
+    @Test
     void timeoutDoesNotWaitForeverEvenWithoutData() throws Exception {
         when(channel.read()).thenReturn(-1);
 
