@@ -22,50 +22,56 @@ public final class NumberToFrench {
     }
 
     /**
+     * Écrit en toutes lettres un nombre de 0 à 999 999 (formulation suisse : septante, huitante, nonante).
+     */
+    public static String toWords(int number) {
+        return toWords(number, Dialect.SWISS);
+    }
+
+    /**
      * Écrit en toutes lettres un nombre de 0 à 999 999, selon la formulation d'un dialecte.
      */
     public static String toWords(int number, Dialect dialect) {
-        return toWords(number);
-    }
-
-    public static String toWords(int number) {
         if (number < 0 || number > MAX_VALUE) {
             throw new IllegalArgumentException("Nombre hors de l'intervalle 0.." + MAX_VALUE + " : " + number);
         }
         int thousands = number / 1000;
         int rest = number % 1000;
         if (thousands == 0) {
-            return belowThousand(number, true);
+            return belowThousand(number, true, dialect);
         }
         // Les milliers réutilisent les règles des centaines et dizaines ; "cent" n'y prend jamais de "s"
-        String thousandsWords = thousands == 1 ? "mille" : belowThousand(thousands, false) + " mille";
-        return rest == 0 ? thousandsWords : thousandsWords + " " + belowThousand(rest, true);
+        String thousandsWords = thousands == 1 ? "mille" : belowThousand(thousands, false, dialect) + " mille";
+        return rest == 0 ? thousandsWords : thousandsWords + " " + belowThousand(rest, true, dialect);
     }
 
     /**
      * @param terminal {@code true} si ces centaines terminent le nombre : seul cas où "cent" s'accorde
      *                 (deux cents, mais deux cent un et deux cent mille)
      */
-    private static String belowThousand(int number, boolean terminal) {
+    private static String belowThousand(int number, boolean terminal, Dialect dialect) {
         int hundreds = number / 100;
         int rest = number % 100;
         if (hundreds == 0) {
-            return belowHundred(rest);
+            return belowHundred(rest, dialect);
         }
         String hundredsWord = hundreds == 1 ? "cent" : SMALL_NUMBERS[hundreds] + " cent";
         if (rest != 0) {
-            return hundredsWord + " " + belowHundred(rest);
+            return hundredsWord + " " + belowHundred(rest, dialect);
         }
         // "cent" ne prend un "s" que s'il est multiplié et qu'aucun nombre ne le suit
         return hundreds == 1 || !terminal ? hundredsWord : hundredsWord + "s";
     }
 
-    private static String belowHundred(int number) {
+    private static String belowHundred(int number, Dialect dialect) {
         if (number <= 16) {
             return SMALL_NUMBERS[number];
         }
         int tens = number / 10;
         int units = number % 10;
+        if (tens == 7 && !dialect.septante()) {
+            return TENS[6] + joiner(units) + belowHundred(10 + units, dialect);
+        }
         if (units == 0) {
             return TENS[tens];
         }
