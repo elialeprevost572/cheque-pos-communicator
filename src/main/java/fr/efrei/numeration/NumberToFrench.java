@@ -53,27 +53,33 @@ public final class NumberToFrench {
         int hundreds = number / 100;
         int rest = number % 100;
         if (hundreds == 0) {
-            return belowHundred(rest, dialect);
+            return belowHundred(rest, terminal, dialect);
         }
         String hundredsWord = hundreds == 1 ? "cent" : SMALL_NUMBERS[hundreds] + " cent";
         if (rest != 0) {
-            return hundredsWord + " " + belowHundred(rest, dialect);
+            return hundredsWord + " " + belowHundred(rest, terminal, dialect);
         }
         // "cent" ne prend un "s" que s'il est multiplié et qu'aucun nombre ne le suit
         return hundreds == 1 || !terminal ? hundredsWord : hundredsWord + "s";
     }
 
-    private static String belowHundred(int number, Dialect dialect) {
+    private static String belowHundred(int number, boolean terminal, Dialect dialect) {
         if (number <= 16) {
             return SMALL_NUMBERS[number];
         }
         int tens = number / 10;
         int units = number % 10;
         if (tens == 7 && !dialect.septante()) {
-            return TENS[6] + joiner(units) + belowHundred(10 + units, dialect);
+            return TENS[6] + joiner(units) + belowHundred(10 + units, terminal, dialect);
+        }
+        if (tens == 8 && !dialect.huitante()) {
+            if (units == 0) {
+                return terminal ? "quatre-vingts" : "quatre-vingt";
+            }
+            return "quatre-vingt-" + SMALL_NUMBERS[units];
         }
         if (tens == 9 && !dialect.nonante()) {
-            return "quatre-vingt-" + belowHundred(10 + units, dialect);
+            return "quatre-vingt-" + belowHundred(10 + units, terminal, dialect);
         }
         if (units == 0) {
             return TENS[tens];
