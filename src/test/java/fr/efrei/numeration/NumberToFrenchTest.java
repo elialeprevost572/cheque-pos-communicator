@@ -55,4 +55,20 @@ class NumberToFrenchTest {
     void roundTens(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "22, vingt-deux",
+            "29, vingt-neuf",
+            "34, trente-quatre",
+            "47, quarante-sept",
+            "56, cinquante-six",
+            "69, soixante-neuf",
+            "72, septante-deux",
+            "88, huitante-huit",
+            "99, nonante-neuf"
+    })
+    void tensWithUnits(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
