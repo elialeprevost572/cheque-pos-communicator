@@ -86,4 +86,19 @@ class NumberToFrenchTest {
     void etUn(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "100, cent",
+            "101, cent un",
+            "110, cent dix",
+            "111, cent onze",
+            "117, cent dix-sept",
+            "121, cent vingt-et-un",
+            "142, cent quarante-deux",
+            "199, cent nonante-neuf"
+    })
+    void oneHundredToOneHundredNinetyNine(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
