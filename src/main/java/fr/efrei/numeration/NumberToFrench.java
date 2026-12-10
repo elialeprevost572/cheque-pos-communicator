@@ -20,16 +20,21 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
-        if (number >= 100) {
-            int hundreds = number / 100;
-            int rest = number % 100;
-            String prefix = hundreds == 1 ? "cent" : SMALL_NUMBERS[hundreds] + " cent";
-            if (rest == 0) {
-                return hundreds == 1 ? prefix : prefix + "s";
-            }
-            return prefix + " " + belowHundred(rest);
+        return belowThousand(number);
+    }
+
+    private static String belowThousand(int number) {
+        int hundreds = number / 100;
+        int rest = number % 100;
+        if (hundreds == 0) {
+            return belowHundred(rest);
         }
-        return belowHundred(number);
+        String hundredsWord = hundreds == 1 ? "cent" : SMALL_NUMBERS[hundreds] + " cent";
+        if (rest != 0) {
+            return hundredsWord + " " + belowHundred(rest);
+        }
+        // "cent" ne prend un "s" que s'il est multiplié et qu'aucun nombre ne le suit
+        return hundreds == 1 ? hundredsWord : hundredsWord + "s";
     }
 
     private static String belowHundred(int number) {
