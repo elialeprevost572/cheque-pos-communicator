@@ -20,6 +20,10 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
+        if (number >= 100) {
+            int rest = number % 100;
+            return rest == 0 ? "cent" : "cent " + belowHundred(rest);
+        }
         return belowHundred(number);
     }
 
