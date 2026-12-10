@@ -20,15 +20,20 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
-        if (number >= 1000) {
-            int thousands = number / 1000;
-            int rest = number % 1000;
-            String thousandsWord = thousands == 1 ? "mille" : belowThousand(thousands, false) + " mille";
-            return rest == 0 ? thousandsWord : thousandsWord + " " + belowThousand(rest, true);
+        int thousands = number / 1000;
+        int rest = number % 1000;
+        if (thousands == 0) {
+            return belowThousand(number, true);
         }
-        return belowThousand(number, true);
+        // Les milliers réutilisent les règles des centaines et dizaines ; "cent" n'y prend jamais de "s"
+        String thousandsWords = thousands == 1 ? "mille" : belowThousand(thousands, false) + " mille";
+        return rest == 0 ? thousandsWords : thousandsWords + " " + belowThousand(rest, true);
     }
 
+    /**
+     * @param terminal {@code true} si ces centaines terminent le nombre : seul cas où "cent" s'accorde
+     *                 (deux cents, mais deux cent un et deux cent mille)
+     */
     private static String belowThousand(int number, boolean terminal) {
         int hundreds = number / 100;
         int rest = number % 100;
