@@ -15,9 +15,9 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
-        if (number > 16) {
-            return "dix-" + SMALL_NUMBERS[number - 10];
+        if (number <= 16) {
+            return SMALL_NUMBERS[number];
         }
-        return SMALL_NUMBERS[number];
+        return "dix-" + SMALL_NUMBERS[number - 10];
     }
 }
