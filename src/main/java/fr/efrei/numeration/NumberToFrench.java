@@ -24,7 +24,7 @@ public final class NumberToFrench {
             return SMALL_NUMBERS[number];
         }
         if (number < 20) {
-            return "dix-" + SMALL_NUMBERS[number - 10];
+            return TENS[1] + "-" + SMALL_NUMBERS[number - 10];
         }
         return TENS[number / 10];
     }
