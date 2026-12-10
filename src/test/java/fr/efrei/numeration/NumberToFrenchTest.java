@@ -117,4 +117,21 @@ class NumberToFrenchTest {
     void otherHundreds(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "1000, mille",
+            "1001, mille un",
+            "1100, mille cent",
+            "1999, mille neuf cent nonante-neuf",
+            "2000, deux mille",
+            "2021, deux mille vingt-et-un",
+            "2200, deux mille deux cents",
+            "5300, cinq mille trois cents",
+            "9000, neuf mille",
+            "9999, neuf mille neuf cent nonante-neuf"
+    })
+    void thousands(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
