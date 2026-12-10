@@ -30,4 +30,14 @@ class NumberToFrenchTest {
     void zeroToSixteen(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "17, dix-sept",
+            "18, dix-huit",
+            "19, dix-neuf"
+    })
+    void seventeenToNineteen(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
