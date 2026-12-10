@@ -20,6 +20,12 @@ public final class NumberToFrench {
     }
 
     public static String toWords(int number) {
+        if (number >= 1000) {
+            int thousands = number / 1000;
+            int rest = number % 1000;
+            String thousandsWord = thousands == 1 ? "mille" : SMALL_NUMBERS[thousands] + " mille";
+            return rest == 0 ? thousandsWord : thousandsWord + " " + belowThousand(rest);
+        }
         return belowThousand(number);
     }
 
