@@ -2,8 +2,10 @@ package fr.efrei.numeration;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class NumberToFrenchTest {
 
@@ -152,5 +154,11 @@ class NumberToFrenchTest {
     })
     void tensAndHundredsOfThousands(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
+    }
+
+    @ParameterizedTest(name = "{0} est refusé")
+    @ValueSource(ints = {-1, 1_000_000, Integer.MAX_VALUE, Integer.MIN_VALUE})
+    void outOfRangeIsRejected(int number) {
+        assertThrows(IllegalArgumentException.class, () -> NumberToFrench.toWords(number));
     }
 }
