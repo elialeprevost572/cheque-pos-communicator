@@ -34,4 +34,24 @@ class NumberToFrenchDialectTest {
     void franceUsesQuatreVingtDixForNineties(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number, Dialect.FRANCE));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "80, quatre-vingts",
+            "81, quatre-vingt-un",
+            "82, quatre-vingt-deux",
+            "88, quatre-vingt-huit",
+            "89, quatre-vingt-neuf",
+            "180, cent quatre-vingts",
+            "280, deux cent quatre-vingts",
+            "1080, mille quatre-vingts",
+            "80000, quatre-vingt mille",
+            "81000, quatre-vingt-un mille",
+            "280000, deux cent quatre-vingt mille",
+            "80080, quatre-vingt mille quatre-vingts"
+    })
+    void quatreVingtTakesAnSOnlyWhenItEndsTheNumber(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number, Dialect.FRANCE));
+        assertEquals(expected, NumberToFrench.toWords(number, Dialect.BELGIAN));
+    }
 }
