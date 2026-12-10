@@ -22,4 +22,16 @@ class NumberToFrenchDialectTest {
     void francePrefersSoixanteDixForSeventies(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number, Dialect.FRANCE));
     }
+
+    @ParameterizedTest(name = "France {0} -> {1}")
+    @CsvSource({
+            "90, quatre-vingt-dix",
+            "91, quatre-vingt-onze",
+            "92, quatre-vingt-douze",
+            "97, quatre-vingt-dix-sept",
+            "99, quatre-vingt-dix-neuf"
+    })
+    void franceUsesQuatreVingtDixForNineties(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number, Dialect.FRANCE));
+    }
 }
