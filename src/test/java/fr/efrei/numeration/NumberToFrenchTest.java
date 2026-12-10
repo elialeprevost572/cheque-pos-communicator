@@ -101,4 +101,20 @@ class NumberToFrenchTest {
     void oneHundredToOneHundredNinetyNine(int number, String expected) {
         assertEquals(expected, NumberToFrench.toWords(number));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "200, deux cents",
+            "300, trois cents",
+            "500, cinq cents",
+            "900, neuf cents",
+            "201, deux cent un",
+            "250, deux cent cinquante",
+            "321, trois cent vingt-et-un",
+            "580, cinq cent huitante",
+            "999, neuf cent nonante-neuf"
+    })
+    void otherHundreds(int number, String expected) {
+        assertEquals(expected, NumberToFrench.toWords(number));
+    }
 }
