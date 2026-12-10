@@ -83,7 +83,7 @@ public class PosCommunicator {
     }
 
     private ChequeData parse(String line) throws PosException {
-        if (line == null || line.isEmpty()) {
+        if (line.isEmpty()) {
             throw new PosException("ERR_MALFORMED", "Réponse vide");
         }
         if (line.equals("ERR_NO_TRANSACTION")) {
